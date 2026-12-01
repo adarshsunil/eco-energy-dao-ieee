@@ -1,0 +1,199 @@
+{
+  "table_I_shares_percent": {
+    "linear": [
+      0.15,
+      0.3,
+      0.45,
+      0.75,
+      1.49,
+      7.45,
+      14.9,
+      74.52
+    ],
+    "integer_qv": [
+      1.97,
+      2.63,
+      3.29,
+      4.61,
+      6.58,
+      14.47,
+      20.39,
+      46.05
+    ],
+    "equal_member": [
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5,
+      12.5
+    ],
+    "capped_linear": [
+      1.96,
+      3.92,
+      5.88,
+      9.8,
+      19.61,
+      19.61,
+      19.61,
+      19.61
+    ]
+  },
+  "boundary_cases_percent": {
+    "largest_integer_qv": 46.05,
+    "largest_continuous_qv": 45.66,
+    "largest_after_1000_abstains": 57.85,
+    "two_largest_combined": 66.45,
+    "smallest_integer_qv": 1.97,
+    "smallest_ratio_vs_linear": 13.24,
+    "two_large_actor_combined_qv": {
+      "8": 41.67,
+      "32": 25.0,
+      "128": 13.9
+    }
+  },
+  "fig2a_concentration": {
+    "fraction": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "linear": [
+      10.0,
+      20.0,
+      30.0,
+      40.0,
+      50.0,
+      60.0,
+      70.0,
+      80.0,
+      90.0
+    ],
+    "integer_qv_N8": [
+      10.26,
+      16.0,
+      21.13,
+      23.29,
+      28.99,
+      33.33,
+      39.66,
+      47.17,
+      55.32
+    ],
+    "integer_qv_N32": [
+      5.74,
+      8.22,
+      10.79,
+      13.89,
+      15.56,
+      18.78,
+      23.27,
+      28.74,
+      36.3
+    ],
+    "integer_qv_N128": [
+      2.97,
+      4.36,
+      5.66,
+      7.4,
+      8.26,
+      10.25,
+      12.89,
+      16.58,
+      21.93
+    ]
+  },
+  "fig2b_identity_splitting": {
+    "identities": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "linear": [
+      74.52,
+      74.52,
+      74.52,
+      74.52,
+      74.52
+    ],
+    "integer_qv": [
+      46.05,
+      54.95,
+      63.06,
+      70.92,
+      76.84
+    ],
+    "equal_member": [
+      12.5,
+      22.22,
+      36.36,
+      53.33,
+      69.57
+    ]
+  },
+  "fig2c_mean_largest_qv_share": {
+    "N8_sigma0.5": 17.62,
+    "N8_sigma1.0": 24.04,
+    "N8_sigma1.5": 30.79,
+    "N8_sigma2.0": 36.88,
+    "N32_sigma0.5": 5.18,
+    "N32_sigma1.0": 8.23,
+    "N32_sigma1.5": 12.14,
+    "N32_sigma2.0": 16.98,
+    "N128_sigma0.5": 1.48,
+    "N128_sigma1.0": 2.66,
+    "N128_sigma1.5": 4.54,
+    "N128_sigma2.0": 7.23
+  },
+  "fig2d_turnout_strict_majority_rate": {
+    "probability": [
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "linear": [
+      100.0,
+      100.0,
+      100.0,
+      100.0
+    ],
+    "integer_qv": [
+      99.5,
+      90.4,
+      56.4,
+      0.0
+    ],
+    "equal_member": [
+      12.3,
+      0.7,
+      0.0,
+      0.0
+    ]
+  },
+  "table_II_agreement_percent": {
+    "linear": 74.66,
+    "integer_qv": 84.41,
+    "equal_member": 100.0,
+    "capped_linear": 84.77
+  },
+  "table_II_meta": {
+    "instances_per_rule": 36000,
+    "reference_ties_excluded": 5752
+  },
+  "settings": {
+    "seed0": 20261014,
+    "replicates": 1000,
+    "cap": 100
+  }
+}

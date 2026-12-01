@@ -8,7 +8,10 @@ interface ICEToken {
 
 /**
  * @title GovernorQV
- * @dev On-Chain Quadratic Voting Governor with epoch-level Voice Credit spend tracking.
+ * @dev Research prototype of a quadratic voting governor with epoch-level Voice Credit spend tracking.
+ * Not audited. Known gaps (see README): cost is charged per call rather than on the cumulative
+ * ballot; the unscaled votes^2 cost is compared with an 18-decimal CET balance; anyone can call
+ * advanceEpoch(); ballots are positive only; there is no snapshot, signed tally or quorum.
  */
 contract GovernorQV {
     struct Proposal {
@@ -66,7 +69,8 @@ contract GovernorQV {
     }
 
     /**
-     * @dev Casts n quadratic votes on a proposal. Enforces sum(v_i^2) <= Total_VC within the current epoch.
+     * @dev Casts n votes on a proposal and charges n^2 for this call against the caller's epoch spend.
+     * Repeated calls are charged independently, so this does NOT enforce sum(v_i^2) <= VC_i(T) per proposal.
      */
     function castVote(uint256 proposalId, uint256 votes) external {
         Proposal storage proposal = proposals[proposalId];

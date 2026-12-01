@@ -3,7 +3,10 @@ pragma solidity ^0.8.20;
 
 /**
  * @title TimelockGuardian
- * @dev Enforces a 48-hour challenge period before execution and provides pause-only authority to a 3-of-5 multisig guardian.
+ * @dev Research prototype: records a 48-hour queue timestamp and counts guardian pause confirmations
+ * (pause when 3 of 5 have confirmed). Not audited. Known gaps (see README): there is no execute
+ * function, queueTransaction() has no access control, it is not integrated with GovernorQV, and
+ * pause confirmations are an on-chain counter, not threshold signatures.
  */
 contract TimelockGuardian {
     uint256 public constant TIMELOCK_DELAY = 48 hours;
