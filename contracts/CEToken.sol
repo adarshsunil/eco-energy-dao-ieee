@@ -3,8 +3,10 @@ pragma solidity ^0.8.20;
 
 /**
  * @title CEToken (Community Engagement Token)
- * @dev ERC-5192 Minimal Soulbound Token Implementation for Eco Energy Hub.
- * Tokens are non-transferable and represent governance entitlements earned through verified energy actions.
+ * @dev Research prototype: a custom non-transferable balance ledger for Eco Energy Hub.
+ * It is NOT ERC-5192 compliant (ERC-5192 specifies soulbound ERC-721 NFTs) and is not audited.
+ * Balances represent governance entitlements recorded by an authorized oracle.
+ * Known gaps (see README): SDP uniqueness, threshold attestations and Eq. (1) are not enforced.
  */
 contract CEToken {
     string public name = "Community Engagement Token";
@@ -43,7 +45,8 @@ contract CEToken {
     }
 
     /**
-     * @dev Binds a prosumer address to a unique physical meter Service Delivery Point (SDP).
+     * @dev Records a Service Delivery Point (SDP) identifier for an address.
+     * Uniqueness of the SDP across addresses is NOT enforced in this prototype.
      */
     function verifyIdentity(address account, string calldata sdpId) external onlyOracle {
         require(bytes(sdpId).length > 0, "CET: Invalid SDP ID");
@@ -53,7 +56,8 @@ contract CEToken {
     }
 
     /**
-     * @dev Mints CETs based on threshold-verified telemetry. Restricted to authorized oracles.
+     * @dev Mints CET when called by an authorized oracle. Threshold (k-of-m) attestation of meter
+     * telemetry is a design requirement in the paper and is NOT implemented here.
      */
     function mint(address to, uint256 amount) external onlyOracle {
         require(isVerifiedIdentity[to], "CET: Account identity not bound to physical SDP");
@@ -66,7 +70,7 @@ contract CEToken {
         return _balances[account];
     }
 
-    // Explicitly block all transfer methods to enforce ERC-5192 Soulbound constraints
+    // Transfers are disabled: the ledger is non-transferable (this is not an ERC-5192 implementation)
     function transfer(address, uint256) external pure returns (bool) {
         revert("CET: Soulbound token - transfers disabled");
     }
